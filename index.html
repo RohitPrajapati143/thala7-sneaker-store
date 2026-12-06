@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thala 7 | Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a class="logo" href="index.html">Thala 7</a>
+        <ul class="nav-menu">
+            <li><a href="index.html#home" class="active">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#brands">Brands</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="product.html">Men</a></li>
+        </ul>
+        <div class="nav-icons">
+            <div class="search-box">
+                <span>🔍</span>
+                <input type="text" placeholder="Search">
+            </div>
+            <a href="cart.html" class="icon-btn" title="Cart">🛒<span class="cart-count">0</span></a>
+            <div class="avatar" title="Profile">R</div>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE (hero + stats) -->
+    <div class="view" id="home">
+        <section class="hero">
+            <div class="hero-left">
+                <p class="tag">SNEAKERS</p>
+                <h1>7!! Thala <br>For a <span>Reason!</span></h1>
+                <p>Premium quality sneakers designed for comfort, style and performance every day.</p>
+                <a href="product.html" class="btn-primary">Shop Now</a>
+            </div>
+            <div class="hero-right">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80"
+                    alt="Sneaker">
+            </div>
+        </section>
+
+        <section class="service-band">
+            <div class="service-item">
+                <h2>2k+</h2>
+                <p>Reviews</p>
+            </div>
+            <div class="service-item">
+                <h2>30k+</h2>
+                <p>Customers</p>
+            </div>
+            <div class="service-item">
+                <h2>High</h2>
+                <p>Quality</p>
+            </div>
+            <div class="service-item">
+                <h2>4.5/5</h2>
+                <p>Rating</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <section class="info-section about-section view" id="about">
+        <h2>About Thala 7</h2>
+        <p class="lead">Thala 7 is a sneaker store built for people who want comfort, style and performance in every
+            step.</p>
+        <p>We bring together carefully selected shoes for running, training and everyday wear. Our mission is simple:
+            give every customer quality footwear at a fair price, with a shopping experience that is quick and easy.</p>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🏃</div>
+                <h3>Built for Performance</h3>
+                <p>Lightweight designs with cushioned soles for running, training and long days on your feet.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💎</div>
+                <h3>Premium Quality</h3>
+                <p>Every pair is checked for stitching, grip and durability before it reaches you.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚚</div>
+                <h3>Fast Delivery</h3>
+                <p>Quick dispatch and easy returns, so shopping with us stays simple and worry-free.</p>
+            </div>
+        </div>
+
+        <div class="about-stats">
+            <div><strong>30k+</strong><span>Happy Customers</span></div>
+            <div><strong>4.5/5</strong><span>Average Rating</span></div>
+            <div><strong>100+</strong><span>Shoe Models</span></div>
+        </div>
+    </section>
+
+    <!-- BRANDS PAGE -->
+    <section class="info-section view" id="brands">
+        <h2>Our Brands</h2>
+        <ul class="brand-list">
+            <li>Seven By M.S.Dhoni</li>
+            <li>Nike</li>
+            <li>Adidas</li>
+            <li>Puma</li>
+            <li>Reebok</li>
+        </ul>
+    </section>
+
+    <!-- CONTACT PAGE -->
+    <!-- CONTACT PAGE -->
+    <section class="info-section contact-section view" id="contact">
+        <h2>Contact Us</h2>
+        <p class="lead">Have a question or need help with your order? We're here to help you.</p>
+
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="feature-icon">📧</div>
+                <h3>Email</h3>
+                <a href="mailto:support@thala7.com">support@thala7.com</a>
+            </div>
+            <div class="contact-card">
+                <div class="feature-icon">📞</div>
+                <h3>Phone</h3>
+                <a href="tel:+919876543210">+91 1234567890</a>
+            </div>
+            <div class="contact-card">
+                <div class="feature-icon">🕘</div>
+                <h3>Working Hours</h3>
+                <p>Mon to Sat, 10:00 AM to 6:00 PM</p>
+            </div>
+        </div>
+
+        <form class="contact-form" onsubmit="sendMessage(event)">
+            <h3>Send us a message</h3>
+            <div class="form-row">
+                <div class="input-group">
+                    <label for="cName">Name</label>
+                    <input type="text" id="cName" placeholder="Your name" required>
+                </div>
+                <div class="input-group">
+                    <label for="cEmail">Email</label>
+                    <input type="email" id="cEmail" placeholder="you@example.com" required>
+                </div>
+            </div>
+            <div class="input-group">
+                <label for="cTopic">Topic</label>
+                <select id="cTopic">
+                    <option>Order help</option>
+                    <option>Size and fit</option>
+                    <option>Returns</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label for="cMsg">Message</label>
+                <textarea id="cMsg" rows="4" placeholder="Write your message here..." required></textarea>
+            </div>
+            <button type="submit" class="btn-cart">Send Message</button>
+            <p class="form-note" id="formNote"></p>
+        </form>
+    </section>
+
+    <footer>© 2026 Thala 7 Sneaker Store. All rights reserved.</footer>
+
+    <script>
+        // Sirf wahi section dikhao jiska naam URL ke hash (#about, #brands, #contact) mein ho
+        function showView() {
+            const target = location.hash.slice(1) || 'home';
+            const valid = document.getElementById(target) ? target : 'home';
+            document.querySelectorAll('.view').forEach(v => {
+                v.style.display = v.id === valid ? '' : 'none';
+            });
+            document.querySelectorAll('.nav-menu a').forEach(a => {
+                a.classList.toggle('active', a.getAttribute('href') === 'index.html#' + valid);
+            });
+            window.scrollTo(0, 0);
+        }
+        window.addEventListener('hashchange', showView);
+        showView();
+
+        function cartCount() {
+            return JSON.parse(localStorage.getItem('thalaCart') || '[]')
+                .reduce((sum, item) => sum + item.qty, 0);
+        }
+        document.querySelectorAll('.cart-count').forEach(el => el.textContent = cartCount());
+
+        function sendMessage(e) {
+            e.preventDefault();
+            document.getElementById('formNote').textContent = 'Thank you! We have received your message and will reply soon.';
+            e.target.reset();
+        }
+    </script>
+</body>
+
+</html>

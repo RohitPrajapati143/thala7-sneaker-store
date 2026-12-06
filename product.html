@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thala 7 | Product</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a class="logo" href="index.html">Thala 7</a>
+    <ul class="nav-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#brands">Brands</a></li>
+      <li><a href="product.html" class="active">Men</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" placeholder="Search">
+      </div>
+      <a href="cart.html" class="icon-btn" title="Cart">🛒<span class="cart-count">0</span></a>
+      <div class="avatar" title="Profile">R</div>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <p class="breadcrumb">Home &gt; Thala 7 Men &gt; Seven By M.S.Dhoni Women's Hogun Multi-Color Running Shoes</p>
+
+  <!-- PRODUCT MAIN DISPLAY -->
+  <section class="product-main">
+    <div class="product-image">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" alt="Product image" id="mainImage">
+    </div>
+
+    <div class="product-info">
+      <div class="badge-row">
+        <span class="badge">🔥 Best Seller</span>
+        <span class="badge">Free Delivery</span>
+      </div>
+
+      <h2>Seven By M.S.Dhoni Women's Hogun Multi-Color Running Shoes</h2>
+
+      <div class="rating">
+        <span class="stars">★★★★☆</span>
+        <span>4.5 (2,340 reviews)</span>
+      </div>
+
+      <p class="desc">Exceptional fit, lightweight and smooth transitions. Built with a breathable mesh upper and cushioned sole for all-day comfort.</p>
+
+      <div class="price-row">
+        <span class="price">₹1,334</span>
+        <span class="save">Save 12%</span>
+      </div>
+      <p class="tax-note">Inclusive of all Taxes</p>
+
+      <p class="size-label">Select Size</p>
+      <div class="sizes">
+        <button class="size-chip" onclick="pickSize(this)">UK 5</button>
+        <button class="size-chip" onclick="pickSize(this)">UK 6</button>
+        <button class="size-chip selected" onclick="pickSize(this)">UK 7</button>
+        <button class="size-chip" onclick="pickSize(this)">UK 8</button>
+        <button class="size-chip" onclick="pickSize(this)">UK 9</button>
+      </div>
+
+      <div class="qty-row">
+        <div class="qty-box">
+          <button onclick="changeQty(-1)">−</button>
+          <span id="productQty">1</span>
+          <button onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+
+      <button class="btn-cart" onclick="addToCart()">🛒 ADD TO CART</button>
+
+      <ul class="perks">
+        <li>✅ 7-day easy returns</li>
+        <li>🚚 Delivery in 3-5 working days</li>
+        <li>🔒 Secure checkout</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- BOTTOM GALLERY (scrolling) -->
+  <section class="gallery">
+    <h3>More Images</h3>
+    <div class="gallery-scroll">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" alt="Shoe view 1" onclick="changeMain(this)">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" alt="Shoe view 2" onclick="changeMain(this)">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" alt="Shoe view 3" onclick="changeMain(this)">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" alt="Shoe view 4" onclick="changeMain(this)">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" alt="Shoe view 5" onclick="changeMain(this)">
+    </div>
+  </section>
+
+  <footer>© 2026 Thala 7 Sneaker Store. All rights reserved.</footer>
+
+  <script>
+    const PRODUCT = {
+      name: "Seven By M.S.Dhoni Women's Hogun Running Shoes",
+      price: 1334,
+      image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80"
+    };
+    let productQty = 1;
+
+    function getCart() { return JSON.parse(localStorage.getItem('thalaCart') || '[]'); }
+    function saveCart(cart) { localStorage.setItem('thalaCart', JSON.stringify(cart)); }
+    function updateBadge() {
+      const count = getCart().reduce((s, i) => s + i.qty, 0);
+      document.querySelectorAll('.cart-count').forEach(el => el.textContent = count);
+    }
+
+    function changeQty(delta) {
+      productQty = Math.max(1, productQty + delta);
+      document.getElementById('productQty').textContent = productQty;
+    }
+
+    function changeMain(img) {
+      document.getElementById('mainImage').src = img.src;
+    }
+
+    function pickSize(btn) {
+      document.querySelectorAll('.size-chip').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+
+    function addToCart() {
+      const cart = getCart();
+      const existing = cart.find(item => item.name === PRODUCT.name);
+      if (existing) existing.qty += productQty;
+      else cart.push({ ...PRODUCT, qty: productQty });
+      saveCart(cart);
+      window.location.href = 'cart.html';
+    }
+
+    updateBadge();
+  </script>
+</body>
+</html>

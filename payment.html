@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thala 7 | Checkout</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a class="logo" href="index.html">Thala 7</a>
+    <ul class="nav-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Brands</a></li>
+      <li><a href="product.html">Men</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" placeholder="Search">
+      </div>
+      <a href="cart.html" class="icon-btn" title="Cart">🛒<span class="cart-count">0</span></a>
+      <div class="avatar" title="Profile">R</div>
+    </div>
+  </nav>
+
+  <section class="checkout-layout">
+    <!-- LEFT CONTAINER -->
+    <div class="checkout-left">
+      <h2>Checkout</h2>
+
+      <h4>Contact Details</h4>
+      <div class="input-group">
+        <label for="email">Email ID</label>
+        <input type="email" id="email" placeholder="you@example.com">
+      </div>
+
+      <h4>Payment</h4>
+      <div class="pay-methods" id="payMethods">
+        <div class="pay-method selected" data-method="card"><span class="icon">💳</span>Cards</div>
+        <div class="pay-method" data-method="crypto"><span class="icon">₿</span>Crypto</div>
+        <div class="pay-method" data-method="bank"><span class="icon">🏦</span>Bank</div>
+        <div class="pay-method" data-method="more"><span class="icon">➕</span>More</div>
+      </div>
+
+      <div id="cardFields">
+        <div class="input-group">
+          <label for="cardNumber">Card Number</label>
+          <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+        </div>
+        <div class="row-2">
+          <div class="input-group">
+            <label for="expiry">Expiry</label>
+            <input type="text" id="expiry" placeholder="MM/YY" maxlength="5">
+          </div>
+          <div class="input-group">
+            <label for="cvv">CVV</label>
+            <input type="password" id="cvv" placeholder="•••" maxlength="4">
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="input-group">
+            <label for="country">Country</label>
+            <select id="country">
+              <option>India</option>
+              <option>United States</option>
+              <option>United Kingdom</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="zip">ZIP Code</label>
+            <input type="text" id="zip" placeholder="208001">
+          </div>
+        </div>
+      </div>
+
+      <p class="error-msg" id="errorMsg"></p>
+    </div>
+
+    <!-- RIGHT CONTAINER -->
+    <div class="checkout-right">
+      <h2>Order Summary</h2>
+      <div class="card">
+        <div class="coupon-row">
+          <input type="text" id="payCouponInput" placeholder="Enter coupon code">
+          <button class="btn-apply" onclick="applyCoupon()">Apply Coupon</button>
+        </div>
+        <p class="coupon-msg" id="couponMsg"></p>
+
+        <div class="summary-line"><span>Sub Total</span><span id="subtotal">₹0</span></div>
+        <div class="summary-line"><span>Taxes (18%)</span><span id="tax">₹0</span></div>
+        <div class="summary-line"><span>Discount</span><span id="discount">₹0</span></div>
+        <div class="summary-total"><span>Total</span><span id="total">₹0</span></div>
+
+        <button class="btn-pay" onclick="pay()">Pay Now <span id="payBtnAmt">₹0</span></button>
+        <div class="razorpay-badges"><span>🔒 Secure</span><span>Razorpay</span></div>
+        <p class="success-msg" id="successMsg">✅ Payment successful! Thank you for your order.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 Thala 7 Sneaker Store. All rights reserved.</footer>
+
+  <script>
+    const TAX_RATE = 0.18;
+    const COUPONS = { THALA10: 10, SAVE12: 12 };
+    let selectedMethod = 'card';
+
+    function getCart() { return JSON.parse(localStorage.getItem('thalaCart') || '[]'); }
+    function getDiscount() { return Number(localStorage.getItem('thalaDiscount') || 0); }
+    function fmt(n) { return '₹' + n.toLocaleString('en-IN'); }
+
+    function updateBadge() {
+      const count = getCart().reduce((s, i) => s + i.qty, 0);
+      document.querySelectorAll('.cart-count').forEach(el => el.textContent = count);
+    }
+
+    function calculateTotals() {
+      const subtotal = getCart().reduce((s, i) => s + i.price * i.qty, 0);
+      const discount = Math.round(subtotal * getDiscount() / 100);
+      const tax = Math.round((subtotal - discount) * TAX_RATE);
+      return { subtotal, discount, tax, total: subtotal - discount + tax };
+    }
+
+    function renderSummary() {
+      const t = calculateTotals();
+      document.getElementById('subtotal').textContent = fmt(t.subtotal);
+      document.getElementById('tax').textContent = fmt(t.tax);
+      document.getElementById('discount').textContent = '−' + fmt(t.discount);
+      document.getElementById('total').textContent = fmt(t.total);
+      document.getElementById('payBtnAmt').textContent = fmt(t.total);
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById('payCouponInput').value.trim().toUpperCase();
+      const msg = document.getElementById('couponMsg');
+      if (COUPONS[code]) {
+        localStorage.setItem('thalaDiscount', COUPONS[code]);
+        msg.style.color = '#16a34a';
+        msg.textContent = `Coupon applied: ${COUPONS[code]}% off`;
+      } else {
+        localStorage.setItem('thalaDiscount', 0);
+        msg.style.color = '#ef4444';
+        msg.textContent = 'Invalid coupon code';
+      }
+      renderSummary();
+    }
+
+    // Payment method selection
+    document.querySelectorAll('.pay-method').forEach(el => {
+      el.addEventListener('click', () => {
+        document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('selected'));
+        el.classList.add('selected');
+        selectedMethod = el.dataset.method;
+        document.getElementById('cardFields').style.display = selectedMethod === 'card' ? 'block' : 'none';
+      });
+    });
+
+    // Auto-format card number with spaces
+    document.getElementById('cardNumber').addEventListener('input', e => {
+      e.target.value = e.target.value.replace(/\D/g, '').replace(/(.{4})/g, '$1 ').trim();
+    });
+
+    function pay() {
+      const errorMsg = document.getElementById('errorMsg');
+      const successMsg = document.getElementById('successMsg');
+      const email = document.getElementById('email').value.trim();
+      const cardDigits = document.getElementById('cardNumber').value.replace(/\s/g, '');
+      errorMsg.textContent = '';
+      successMsg.style.display = 'none';
+
+      if (getCart().length === 0) {
+        errorMsg.textContent = 'Your cart is empty.';
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errorMsg.textContent = 'Please enter a valid email ID.';
+        return;
+      }
+      if (selectedMethod === 'card' && cardDigits.length < 12) {
+        errorMsg.textContent = 'Please enter a valid card number.';
+        return;
+      }
+
+      // Simulated payment: clear the cart and coupon on success
+      localStorage.removeItem('thalaCart');
+      localStorage.removeItem('thalaDiscount');
+      successMsg.style.display = 'block';
+      updateBadge();
+      renderSummary();
+    }
+
+    updateBadge();
+    renderSummary();
+  </script>
+</body>
+</html>
